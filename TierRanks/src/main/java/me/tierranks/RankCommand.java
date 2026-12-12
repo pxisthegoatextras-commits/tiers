@@ -56,8 +56,8 @@ public class RankCommand implements TabExecutor {
                 }
 
                 Rank rank = ranks.get(target);
-                if (rank == null) {
-                    sender.sendMessage(Component.text(target.getName() + " has no rank.", NamedTextColor.GRAY));
+                if (rank == Rank.NONE) {
+                    sender.sendMessage(Component.text(target.getName() + " is unranked (?).", NamedTextColor.GRAY));
                 } else {
                     sender.sendMessage(Component.text(target.getName() + " is ", NamedTextColor.YELLOW)
                             .append(rank.tag()));
@@ -73,7 +73,7 @@ public class RankCommand implements TabExecutor {
             case "set" -> {
                 if (!sender.hasPermission(ADMIN)) return noPerm(sender);
                 if (args.length < 3) {
-                    sender.sendMessage(Component.text("Usage: /rank set <player> <F|D|C|B|A|S>", NamedTextColor.RED));
+                    sender.sendMessage(Component.text("Usage: /rank set <player> <?|F|D|C|B|A|S>", NamedTextColor.RED));
                     return true;
                 }
                 Player target = Bukkit.getPlayerExact(args[1]);
@@ -83,7 +83,7 @@ public class RankCommand implements TabExecutor {
                     return true;
                 }
                 if (rank == null) {
-                    sender.sendMessage(Component.text("Rank must be F, D, C, B, A or S.", NamedTextColor.RED));
+                    sender.sendMessage(Component.text("Rank must be ?, F, D, C, B, A or S.", NamedTextColor.RED));
                     return true;
                 }
                 ranks.set(target, rank);
@@ -136,7 +136,7 @@ public class RankCommand implements TabExecutor {
         } else if (args.length == 2) {
             for (Player p : Bukkit.getOnlinePlayers()) out.add(p.getName());
         } else if (args.length == 3 && args[0].equalsIgnoreCase("set")) {
-            Arrays.stream(Rank.values()).forEach(r -> out.add(r.name()));
+            Arrays.stream(Rank.values()).forEach(r -> out.add(r.display()));
         }
         String typed = args[args.length - 1].toLowerCase();
         out.removeIf(s -> !s.toLowerCase().startsWith(typed));

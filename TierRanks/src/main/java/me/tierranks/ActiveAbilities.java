@@ -34,8 +34,8 @@ import java.util.UUID;
 public class ActiveAbilities implements Listener {
 
     // ====== TWEAK THESE TO BALANCE ======
-    private static final long F_COOLDOWN_MS = 60_000;
-    private static final int  F_TICKS = 160;                  // 8s
+    private static final long F_COOLDOWN_MS = 120_000;
+    private static final int  F_TICKS = 100;                  // 5s
 
     private static final long D_COOLDOWN_MS = 12_000;
     private static final double D_DASH_POWER = 1.5;
@@ -44,8 +44,8 @@ public class ActiveAbilities implements Listener {
     private static final double B_RADIUS = 5.0;
     private static final double B_DAMAGE = 5.0;               // 2.5 hearts
 
-    private static final long A_COOLDOWN_MS = 20_000;
-    private static final double A_BLINK_DISTANCE = 8.0;
+    private static final long A_COOLDOWN_MS = 30_000;
+    private static final double A_BLINK_DISTANCE = 5.0;
 
     private static final long S_COOLDOWN_MS = 30_000;
     private static final double S_RANGE = 25.0;
@@ -78,7 +78,7 @@ public class ActiveAbilities implements Listener {
     @EventHandler
     public void onSwap(PlayerSwapHandItemsEvent event) {
         Player p = event.getPlayer();
-        if (ranks.get(p) == null) return; // unranked players swap hands normally
+        if (ranks.get(p) == Rank.NONE) return; // unranked players swap hands normally
         event.setCancelled(true);
         use(p);
     }
@@ -106,8 +106,8 @@ public class ActiveAbilities implements Listener {
 
     public void use(Player p) {
         Rank rank = ranks.get(p);
-        if (rank == null) {
-            p.sendMessage(Component.text("You don't have a rank yet.", NamedTextColor.RED));
+        if (rank == Rank.NONE) {
+            p.sendMessage(Component.text("Rank ? has no abilities.", NamedTextColor.RED));
             return;
         }
 
@@ -121,6 +121,7 @@ public class ActiveAbilities implements Listener {
         }
 
         boolean used = switch (rank) {
+            case NONE -> false;
             case F -> ironWill(p);
             case D -> dash(p);
             case C -> shrink(p);
@@ -137,6 +138,7 @@ public class ActiveAbilities implements Listener {
 
     private long cooldownFor(Rank rank) {
         return switch (rank) {
+            case NONE -> 0L;
             case F -> F_COOLDOWN_MS;
             case D -> D_COOLDOWN_MS;
             case C -> C_COOLDOWN_MS;

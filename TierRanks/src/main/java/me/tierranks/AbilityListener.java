@@ -27,10 +27,10 @@ public class AbilityListener implements Listener {
 
     // ====== TWEAK THESE TO BALANCE ======
     // F - Last Stand
-    private static final double F_HEALTH_THRESHOLD = 6.0;      // 3 hearts
-    private static final long   F_COOLDOWN_MS = 45_000;
-    private static final int    F_REGEN_TICKS = 100;           // 5s
-    private static final int    F_REGEN_AMPLIFIER = 1;         // Regen II
+    private static final double F_HEALTH_THRESHOLD = 4.0;      // 2 hearts
+    private static final long   F_COOLDOWN_MS = 90_000;
+    private static final int    F_REGEN_TICKS = 60;            // 3s
+    private static final int    F_REGEN_AMPLIFIER = 0;         // Regen I
 
     // D - Adrenaline
     private static final double D_CHANCE = 0.30;
@@ -40,13 +40,13 @@ public class AbilityListener implements Listener {
     private static final double C_FALL_MULTIPLIER = 0.5;
 
     // B - Bloodlust
-    private static final int    B_HITS_NEEDED = 5;
-    private static final long   B_RESET_MS = 4_000;            // counter resets if you stop hitting
-    private static final double B_BONUS_MULTIPLIER = 1.5;
+    private static final int    B_HITS_NEEDED = 7;
+    private static final long   B_RESET_MS = 3_000;            // counter resets if you stop hitting
+    private static final double B_BONUS_MULTIPLIER = 1.3;
 
     // A - Vampiric Crits
     private static final double A_HEAL_AMOUNT = 3.0;           // 1.5 hearts
-    private static final long   A_COOLDOWN_MS = 3_000;
+    private static final long   A_COOLDOWN_MS = 20_000;
 
     // S - Combo Strength + Shield Breaker
     private static final int    S_COMBO_HITS = 5;
@@ -110,7 +110,7 @@ public class AbilityListener implements Listener {
                 if (hits >= B_HITS_NEEDED) {
                     hitCounter.put(id, 0);
                     event.setDamage(event.getDamage() * B_BONUS_MULTIPLIER);
-                    player.sendActionBar(Component.text("BLOODLUST! +50% damage", NamedTextColor.AQUA));
+                    player.sendActionBar(Component.text("BLOODLUST! +30% damage", NamedTextColor.AQUA));
                     player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_ATTACK_STRONG, 1f, 0.8f);
                     event.getEntity().getWorld().spawnParticle(Particle.DAMAGE_INDICATOR,
                             event.getEntity().getLocation().add(0, 1, 0), 8, 0.3, 0.3, 0.3);
@@ -187,7 +187,7 @@ public class AbilityListener implements Listener {
                     && offCooldown(id, "F", now, F_COOLDOWN_MS)) {
                 player.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION,
                         F_REGEN_TICKS, F_REGEN_AMPLIFIER));
-                player.sendActionBar(Component.text("Last Stand! Regeneration II", NamedTextColor.GRAY));
+                player.sendActionBar(Component.text("Last Stand! Regeneration I", NamedTextColor.GRAY));
                 player.playSound(player.getLocation(), Sound.ENTITY_IRON_GOLEM_REPAIR, 1f, 1f);
             }
         } else if (rank == Rank.C) {

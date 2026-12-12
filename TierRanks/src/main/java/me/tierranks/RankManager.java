@@ -24,10 +24,11 @@ public class RankManager {
         this.key = new NamespacedKey(plugin, "tier_rank");
     }
 
-    /** @return the player's rank, or null if they have none */
+    /** @return the player's rank; players with no stored rank are "?" (Rank.NONE) */
     public Rank get(Player player) {
         String value = player.getPersistentDataContainer().get(key, PersistentDataType.STRING);
-        return Rank.fromString(value);
+        Rank r = Rank.fromString(value);
+        return r == null ? Rank.NONE : r;
     }
 
     public void set(Player player, Rank rank) {
@@ -41,11 +42,7 @@ public class RankManager {
     /** Updates the tab-list name to include the rank tag. */
     public void refreshTag(Player player) {
         Rank rank = get(player);
-        if (rank == null) {
-            player.playerListName(null);
-        } else {
-            player.playerListName(rank.tag().append(Component.space()).append(Component.text(player.getName())));
-        }
+        player.playerListName(rank.tag().append(Component.space()).append(Component.text(player.getName())));
     }
 
     /** Applies rank-based max health (A-tier = 12 hearts). Safe to call any time. */
